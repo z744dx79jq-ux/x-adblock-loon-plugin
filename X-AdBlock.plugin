@@ -1,0 +1,16 @@
+#!name = X / Twitter 去广告
+#!desc = 移除 X GraphQL 时间线推广条目，拦截 promoted_content 广告日志。纯本地脚本，不依赖服务器。需开启 MITM 并信任证书。
+#!author = AAROUZ
+#!homepage = https://github.com/z744dx79jq-ux/x-adblock-loon-plugin
+#!tag = 去广告,Twitter
+
+[Rule]
+DOMAIN-SUFFIX,x.com,PROXY
+DOMAIN-SUFFIX,twitter.com,PROXY
+
+[Script]
+http-response ^https?://[^/]+(?:/[^?]*)?/graphql/ script-path=https://raw.githubusercontent.com/z744dx79jq-ux/x-adblock-loon-plugin/main/x-strip-ads.js, requires-body=true, timeout=10, tag=X去广告
+http-request ^https?://[^/]+/1\.1/promoted_content/ script-path=https://raw.githubusercontent.com/z744dx79jq-ux/x-adblock-loon-plugin/main/x-block-logs.js, timeout=5, tag=X广告日志拦截
+
+[MITM]
+hostname = %APPEND% x.com, *.x.com, twitter.com, *.twitter.com
